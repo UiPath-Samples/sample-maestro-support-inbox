@@ -7,13 +7,17 @@ agent started in a subfolder, so CLAUDE.md carries the full text. Edit both toge
 This repo is a tutorial. People paste the prompts in `prompts/` into a coding agent and build
 the workflow themselves, starting from the empty `start-here/` folder.
 
-## When you're building from `start-here/`
+## When you're building from a prompt
 
-If you were started in `start-here/`, or asked to build what one of the prompts describes:
+If you were started in `start-here/` or in a step folder under `SupportInbox/`, or asked to
+build what one of the prompts describes:
 
-- Work only in the folder you were started in. Build from the prompt you were given, the
+- Work only in the folder you were started in. That folder is the workflow the prompt
+  builds or changes, even if another step in `SupportInbox/` already holds this prompt's
+  result. Don't ask where the work should go. Build from the prompt you were given, the
   UiPath skills and the user's own tenant and accounts.
-- Don't read or copy from `SupportInbox/`, `fixtures/` or the other prompts in `prompts/`,
+- Don't read or copy from the other steps in `SupportInbox/`, from `fixtures/` or from the
+  other prompts in `prompts/`,
   unless the prompt you were given names them (the evals prompt uses `fixtures/tickets`
   as its test cases). `SupportInbox/` holds the finished builds and `fixtures/` holds the answers
   the evals score against, so using them otherwise skips the exercise and makes the evals
@@ -29,8 +33,9 @@ If you were started in `start-here/`, or asked to build what one of the prompts 
   the flow uses is listed in the solution. Debug runs work without them, but deploying and
   importing the solution don't.
 
-When you're maintaining the repo itself (fixtures, prompts, docs), these limits don't apply. To add a step or copy a checkpoint
-in `SupportInbox/`, follow [MAINTAINING.md](MAINTAINING.md).
+When you're maintaining the repo itself (fixtures, prompts, docs), these limits don't apply.
+Running a prompt is never maintenance: a maintainer copies a step first, following
+[MAINTAINING.md](MAINTAINING.md), and runs the prompt in the copy under the rules above.
 
 ## Notes for building flows
 
