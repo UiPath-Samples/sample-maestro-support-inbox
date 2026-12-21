@@ -10,6 +10,10 @@ with the UiPath skills and the `uip` CLI, and UiPath Maestro runs it.
 
 ## What you will build
 
+https://github.com/user-attachments/assets/5021ed2f-d88a-40ad-a83a-5a5dedd76d79
+
+*The finished workflow handling support emails, from the inbox to Jira and an approval task.*
+
 | Step | Problem | What changes |
 | --- | --- | --- |
 | Build | "It works on my laptop" | A workflow that classifies each support email, files it in Jira with its attachments, posts a summary to Slack with a link to the ticket, drafts a reply and marks the email as read. Spam is filed in Jira for a weekly review, with no Slack post or reply. |
