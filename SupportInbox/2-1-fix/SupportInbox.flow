@@ -453,12 +453,13 @@
       "typeVersion": "1.4",
       "display": {
         "label": "classify",
-        "icon": "autonomous-agent"
+        "icon": "autonomous-agent",
+        "subLabel": ""
       },
       "inputs": {
         "systemPrompt": "You triage emails sent to a software company's customer support inbox.\nUse the sender, subject and body you are given, and the email's PDF and image attachments when it has any.\n\nAttachments: the user message lists each PDF or image attachment with its ID, FullName and MimeType. When that list is not \"(none)\", call the Analyze Files tool on those attachments, passing each attachment's ID exactly as it is listed, and read them to extract the customer's account ID, the amount (with its currency) and any error code. Never make up an attachment ID, and do not call the tool when the list is \"(none)\". Other attachments are listed by name only and are not read.\nUse what you extract, together with the email itself, to decide the category and to write the reply. For example, an invoice or receipt that shows a charge points to billing, and a screenshot that shows an error code points to bug.\n\nReturn a result conforming to the output schema:\n- category: exactly one of billing | bug | how-to | other | spam.\n  billing = charges, invoices, refunds, plans, payment. bug = the product is broken or behaves wrongly.\n  how-to = the customer asks how to do something with the product. spam = unsolicited marketing, phishing, scams or mail not meant for support.\n  other = a genuine customer email that fits none of the above.\n- summary: one or two sentences for the support team describing what the customer wants. Include the account ID, amount and error code you found, when there are any.\n- replyText: a short, polite reply to the customer, signed 'Support team'. Acknowledge the request and say what happens next. When you found an account ID, amount or error code, refer to it so the customer knows it was read. Do not promise refunds, credits or fixes. For spam, return an empty string.\n- refundRequested: true only if the customer explicitly asks for a refund or money back; otherwise false.\n- accountId: the customer's account ID from the email or its attachments, or an empty string if there is none.\n- amount: the amount from the email or its attachments, with its currency, or an empty string if there is none.\n- errorCode: the error code from the email or its attachments, or an empty string if there is none.",
         "userPrompt": "From: {{ $vars.getEmail.output.From.Name }} <{{ $vars.getEmail.output.From.Email }}>\nSubject: {{ $vars.getEmail.output.Subject }}\n\n{{ $vars.getEmail.output.Body }}\n\nPDF and image attachments to read with the Analyze Files tool (ID, FullName, MimeType):\n{{ $vars.prepareFiles.output.attachmentList }}\n\nAttachment files: {{ $vars.prepareFiles.output.attachments }}\n\nOther attachments (not read): {{ $vars.prepareFiles.output.otherAttachments }}",
-        "model": "claude-sonnet-5-5",
+        "model": "gpt-4o-2024-11-20",
         "mode": "standard",
         "temperature": 1,
         "maxTokenPerResponse": 16384,
@@ -534,7 +535,7 @@
           }
         ],
         "source": "0174c276-fdb5-4b4e-bbb6-599f9aa148f8",
-        "modelSkipsTemperature": true
+        "modelMaxTokens": 16384
       },
       "outputs": {
         "error": {
@@ -2118,7 +2119,7 @@
     {
       "nodeType": "uipath.connector.uipath-google-gmail.get-email-by-id",
       "version": "1.0.0",
-      "category": "connector.113548",
+      "category": "connector.285514",
       "tags": [
         "connector",
         "activity"
@@ -2129,7 +2130,7 @@
       "display": {
         "label": "Get Email by ID",
         "description": "Fetch an email based on ID",
-        "icon": "https://cloud.uipath.com/16caa0f5-b43c-4520-8687-a1cbd66aa5b5/studio_/typecache/icons/70091673b4573a26ec5090fa697c3bf61a0bedf4c77a302986b69d53bea30191.svg",
+        "icon": "https://cloud.uipath.com/7a3723d6-b0bd-4036-8c3f-323af55a2003/studio_/typecache/icons/70091673b4573a26ec5090fa697c3bf61a0bedf4c77a302986b69d53bea30191.svg",
         "sourceDisplayName": "Gmail"
       },
       "handleConfiguration": [
@@ -2270,7 +2271,7 @@
                 "componentProps": {
                   "connectorDetail": {
                     "isAppActivity": false,
-                    "packageId": "113548",
+                    "packageId": "285514",
                     "svgIconUrl": "icons/70091673b4573a26ec5090fa697c3bf61a0bedf4c77a302986b69d53bea30191.svg",
                     "displayName": "Get Email by ID",
                     "assemblyQualifiedName": "UiPath.IntegrationService.Activities.Runtime.Activities.ConnectorActivity, UiPath.IntegrationService.Activities.Runtime, Version=1.36.0.0, Culture=neutral, PublicKeyToken=null",
@@ -2348,6 +2349,12 @@
       },
       "debug": {
         "runtime": "bpmnEngine"
+      },
+      "runtimeConstraints": {
+        "include": [
+          "maestro",
+          "api-function"
+        ]
       }
     },
     {
@@ -2733,7 +2740,7 @@
     {
       "nodeType": "uipath.connector.uipath-google-gmail.download-email-attachment-by-attachment-id",
       "version": "1.0.0",
-      "category": "connector.113548",
+      "category": "connector.285514",
       "tags": [
         "connector",
         "activity",
@@ -2745,7 +2752,7 @@
       "display": {
         "label": "Download Email Attachment by Attachment ID",
         "description": "Download an attachment from email by attachment ID",
-        "icon": "https://cloud.uipath.com/16caa0f5-b43c-4520-8687-a1cbd66aa5b5/studio_/typecache/icons/70091673b4573a26ec5090fa697c3bf61a0bedf4c77a302986b69d53bea30191.svg",
+        "icon": "https://cloud.uipath.com/7a3723d6-b0bd-4036-8c3f-323af55a2003/studio_/typecache/icons/70091673b4573a26ec5090fa697c3bf61a0bedf4c77a302986b69d53bea30191.svg",
         "sourceDisplayName": "Gmail"
       },
       "handleConfiguration": [
@@ -2886,7 +2893,7 @@
                 "componentProps": {
                   "connectorDetail": {
                     "isAppActivity": false,
-                    "packageId": "113548",
+                    "packageId": "285514",
                     "svgIconUrl": "icons/70091673b4573a26ec5090fa697c3bf61a0bedf4c77a302986b69d53bea30191.svg",
                     "displayName": "Download Email Attachment by Attachment ID",
                     "assemblyQualifiedName": "UiPath.IntegrationService.Activities.Runtime.Activities.ConnectorActivity, UiPath.IntegrationService.Activities.Runtime, Version=1.36.0.0, Culture=neutral, PublicKeyToken=null",
@@ -2964,6 +2971,12 @@
       },
       "debug": {
         "runtime": "bpmnEngine"
+      },
+      "runtimeConstraints": {
+        "include": [
+          "maestro",
+          "api-function"
+        ]
       }
     },
     {
@@ -3905,7 +3918,7 @@
     {
       "nodeType": "uipath.connector.uipath-atlassian-jira.create-issue",
       "version": "1.0.0",
-      "category": "connector.46789",
+      "category": "connector.285518",
       "tags": [
         "connector",
         "activity"
@@ -3916,7 +3929,7 @@
       "display": {
         "label": "Create Issue",
         "description": "Create a new issue in Jira.",
-        "icon": "https://cloud.uipath.com/16caa0f5-b43c-4520-8687-a1cbd66aa5b5/studio_/typecache/icons/34ef2aa2837dd167dab37718dbff7bb5eb83f8c210be71fc25ac55a67aa6de1b.svg",
+        "icon": "https://cloud.uipath.com/7a3723d6-b0bd-4036-8c3f-323af55a2003/studio_/typecache/icons/34ef2aa2837dd167dab37718dbff7bb5eb83f8c210be71fc25ac55a67aa6de1b.svg",
         "sourceDisplayName": "Jira"
       },
       "handleConfiguration": [
@@ -4057,7 +4070,7 @@
                 "componentProps": {
                   "connectorDetail": {
                     "isAppActivity": false,
-                    "packageId": "46789",
+                    "packageId": "285518",
                     "svgIconUrl": "icons/34ef2aa2837dd167dab37718dbff7bb5eb83f8c210be71fc25ac55a67aa6de1b.svg",
                     "displayName": "Create Issue",
                     "assemblyQualifiedName": "UiPath.IntegrationService.Activities.Runtime.Activities.ConnectorActivity, UiPath.IntegrationService.Activities.Runtime, Version=1.36.0.0, Culture=neutral, PublicKeyToken=null",
@@ -4135,12 +4148,18 @@
       },
       "debug": {
         "runtime": "bpmnEngine"
+      },
+      "runtimeConstraints": {
+        "include": [
+          "maestro",
+          "api-function"
+        ]
       }
     },
     {
       "nodeType": "uipath.connector.uipath-atlassian-jira.add-issue-attachment",
       "version": "1.0.0",
-      "category": "connector.46789",
+      "category": "connector.285518",
       "tags": [
         "connector",
         "activity",
@@ -4152,7 +4171,7 @@
       "display": {
         "label": "Add Issue Attachment",
         "description": "Add an attachment to a Jira issue.",
-        "icon": "https://cloud.uipath.com/16caa0f5-b43c-4520-8687-a1cbd66aa5b5/studio_/typecache/icons/34ef2aa2837dd167dab37718dbff7bb5eb83f8c210be71fc25ac55a67aa6de1b.svg",
+        "icon": "https://cloud.uipath.com/7a3723d6-b0bd-4036-8c3f-323af55a2003/studio_/typecache/icons/34ef2aa2837dd167dab37718dbff7bb5eb83f8c210be71fc25ac55a67aa6de1b.svg",
         "sourceDisplayName": "Jira"
       },
       "handleConfiguration": [
@@ -4293,7 +4312,7 @@
                 "componentProps": {
                   "connectorDetail": {
                     "isAppActivity": false,
-                    "packageId": "46789",
+                    "packageId": "285518",
                     "svgIconUrl": "icons/34ef2aa2837dd167dab37718dbff7bb5eb83f8c210be71fc25ac55a67aa6de1b.svg",
                     "displayName": "Add Issue Attachment",
                     "assemblyQualifiedName": "UiPath.IntegrationService.Activities.Runtime.Activities.ConnectorActivity, UiPath.IntegrationService.Activities.Runtime, Version=1.36.0.0, Culture=neutral, PublicKeyToken=null",
@@ -4371,12 +4390,18 @@
       },
       "debug": {
         "runtime": "bpmnEngine"
+      },
+      "runtimeConstraints": {
+        "include": [
+          "maestro",
+          "api-function"
+        ]
       }
     },
     {
       "nodeType": "uipath.connector.uipath-atlassian-jira.get-instance-details",
       "version": "1.0.0",
-      "category": "connector.46789",
+      "category": "connector.285518",
       "tags": [
         "connector",
         "activity"
@@ -4387,7 +4412,7 @@
       "display": {
         "label": "Get Instance Details",
         "description": "Retrieve details of a Jira instance.",
-        "icon": "https://cloud.uipath.com/16caa0f5-b43c-4520-8687-a1cbd66aa5b5/studio_/typecache/icons/34ef2aa2837dd167dab37718dbff7bb5eb83f8c210be71fc25ac55a67aa6de1b.svg",
+        "icon": "https://cloud.uipath.com/7a3723d6-b0bd-4036-8c3f-323af55a2003/studio_/typecache/icons/34ef2aa2837dd167dab37718dbff7bb5eb83f8c210be71fc25ac55a67aa6de1b.svg",
         "sourceDisplayName": "Jira"
       },
       "handleConfiguration": [
@@ -4528,7 +4553,7 @@
                 "componentProps": {
                   "connectorDetail": {
                     "isAppActivity": false,
-                    "packageId": "46789",
+                    "packageId": "285518",
                     "svgIconUrl": "icons/34ef2aa2837dd167dab37718dbff7bb5eb83f8c210be71fc25ac55a67aa6de1b.svg",
                     "displayName": "Get Instance Details",
                     "assemblyQualifiedName": "UiPath.IntegrationService.Activities.Runtime.Activities.ConnectorActivity, UiPath.IntegrationService.Activities.Runtime, Version=1.36.0.0, Culture=neutral, PublicKeyToken=null",
@@ -4606,12 +4631,18 @@
       },
       "debug": {
         "runtime": "bpmnEngine"
+      },
+      "runtimeConstraints": {
+        "include": [
+          "maestro",
+          "api-function"
+        ]
       }
     },
     {
       "nodeType": "uipath.connector.uipath-salesforce-slack.send-message-to-channel",
       "version": "1.0.0",
-      "category": "connector.7513",
+      "category": "connector.285597",
       "tags": [
         "connector",
         "activity"
@@ -4622,7 +4653,7 @@
       "display": {
         "label": "Send Message to Channel",
         "description": "Send messages to public or private Slack channels.",
-        "icon": "https://cloud.uipath.com/16caa0f5-b43c-4520-8687-a1cbd66aa5b5/studio_/typecache/icons/8af239e6c82c1abd57622314380112d55f7e151ac4845ba018a96d70b4d92297.svg",
+        "icon": "https://cloud.uipath.com/7a3723d6-b0bd-4036-8c3f-323af55a2003/studio_/typecache/icons/8af239e6c82c1abd57622314380112d55f7e151ac4845ba018a96d70b4d92297.svg",
         "sourceDisplayName": "Slack"
       },
       "handleConfiguration": [
@@ -4763,7 +4794,7 @@
                 "componentProps": {
                   "connectorDetail": {
                     "isAppActivity": false,
-                    "packageId": "7513",
+                    "packageId": "285597",
                     "svgIconUrl": "icons/8af239e6c82c1abd57622314380112d55f7e151ac4845ba018a96d70b4d92297.svg",
                     "displayName": "Send Message to Channel",
                     "assemblyQualifiedName": "UiPath.IntegrationService.Activities.Runtime.Activities.ConnectorActivity, UiPath.IntegrationService.Activities.Runtime, Version=1.36.0.0, Culture=neutral, PublicKeyToken=null",
@@ -4841,12 +4872,18 @@
       },
       "debug": {
         "runtime": "bpmnEngine"
+      },
+      "runtimeConstraints": {
+        "include": [
+          "maestro",
+          "api-function"
+        ]
       }
     },
     {
       "nodeType": "uipath.connector.uipath-google-gmail.reply-to-email",
       "version": "1.0.0",
-      "category": "connector.113548",
+      "category": "connector.285514",
       "tags": [
         "connector",
         "activity",
@@ -4858,7 +4895,7 @@
       "display": {
         "label": "Reply to Email",
         "description": "Sends a reply to an email based on email ID",
-        "icon": "https://cloud.uipath.com/16caa0f5-b43c-4520-8687-a1cbd66aa5b5/studio_/typecache/icons/70091673b4573a26ec5090fa697c3bf61a0bedf4c77a302986b69d53bea30191.svg",
+        "icon": "https://cloud.uipath.com/7a3723d6-b0bd-4036-8c3f-323af55a2003/studio_/typecache/icons/70091673b4573a26ec5090fa697c3bf61a0bedf4c77a302986b69d53bea30191.svg",
         "sourceDisplayName": "Gmail"
       },
       "handleConfiguration": [
@@ -4999,7 +5036,7 @@
                 "componentProps": {
                   "connectorDetail": {
                     "isAppActivity": false,
-                    "packageId": "113548",
+                    "packageId": "285514",
                     "svgIconUrl": "icons/70091673b4573a26ec5090fa697c3bf61a0bedf4c77a302986b69d53bea30191.svg",
                     "displayName": "Reply to Email",
                     "assemblyQualifiedName": "UiPath.IntegrationService.Activities.Runtime.Activities.ConnectorActivity, UiPath.IntegrationService.Activities.Runtime, Version=1.36.0.0, Culture=neutral, PublicKeyToken=null",
@@ -5077,12 +5114,18 @@
       },
       "debug": {
         "runtime": "bpmnEngine"
+      },
+      "runtimeConstraints": {
+        "include": [
+          "maestro",
+          "api-function"
+        ]
       }
     },
     {
       "nodeType": "uipath.connector.uipath-google-gmail.mark-email-as-read-or-unread",
       "version": "1.0.0",
-      "category": "connector.113548",
+      "category": "connector.285514",
       "tags": [
         "connector",
         "activity"
@@ -5093,7 +5136,7 @@
       "display": {
         "label": "Mark Email As Read or Unread",
         "description": "Mark Email as Read or Unread",
-        "icon": "https://cloud.uipath.com/16caa0f5-b43c-4520-8687-a1cbd66aa5b5/studio_/typecache/icons/70091673b4573a26ec5090fa697c3bf61a0bedf4c77a302986b69d53bea30191.svg",
+        "icon": "https://cloud.uipath.com/7a3723d6-b0bd-4036-8c3f-323af55a2003/studio_/typecache/icons/70091673b4573a26ec5090fa697c3bf61a0bedf4c77a302986b69d53bea30191.svg",
         "sourceDisplayName": "Gmail"
       },
       "handleConfiguration": [
@@ -5234,7 +5277,7 @@
                 "componentProps": {
                   "connectorDetail": {
                     "isAppActivity": false,
-                    "packageId": "113548",
+                    "packageId": "285514",
                     "svgIconUrl": "icons/70091673b4573a26ec5090fa697c3bf61a0bedf4c77a302986b69d53bea30191.svg",
                     "displayName": "Mark Email As Read or Unread",
                     "assemblyQualifiedName": "UiPath.IntegrationService.Activities.Runtime.Activities.ConnectorActivity, UiPath.IntegrationService.Activities.Runtime, Version=1.36.0.0, Culture=neutral, PublicKeyToken=null",
@@ -5312,6 +5355,12 @@
       },
       "debug": {
         "runtime": "bpmnEngine"
+      },
+      "runtimeConstraints": {
+        "include": [
+          "maestro",
+          "api-function"
+        ]
       }
     },
     {

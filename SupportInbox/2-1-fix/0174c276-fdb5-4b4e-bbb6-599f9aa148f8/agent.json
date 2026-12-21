@@ -1,7 +1,7 @@
 {
   "version": "1.2.0",
   "settings": {
-    "model": "claude-sonnet-5-5",
+    "model": "gpt-4o-2024-11-20",
     "maxTokens": 16384,
     "temperature": 1,
     "engine": "basic-v2",

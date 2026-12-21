@@ -20,9 +20,7 @@ For each test case:
   run creates nothing real.
 
 Use gpt-4.1-2025-04-14 as the model for both LLM judges. Follow the eval notes in this
-repo's AGENTS.md. When the sets are ready, tell me, and I'll run them from VS Code.
-
-When I tell you the runs have finished, show me:
+repo's AGENTS.md. When the sets are ready, run them, then show me:
 
 - For each expected category, how many tickets landed in the right category, split by
   tickets with and without attachments.

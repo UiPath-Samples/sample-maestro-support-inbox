@@ -10,6 +10,10 @@ with the UiPath skills and the `uip` CLI, and UiPath Maestro runs it.
 
 ## What you will build
 
+https://github.com/user-attachments/assets/5021ed2f-d88a-40ad-a83a-5a5dedd76d79
+
+*The finished workflow handling support emails, from the inbox to Jira and an approval task.*
+
 | Step | Problem | What changes |
 | --- | --- | --- |
 | Build | "It works on my laptop" | A workflow that classifies each support email, files it in Jira with its attachments, posts a summary to Slack with a link to the ticket, drafts a reply and marks the email as read. Spam is filed in Jira for a weekly review, with no Slack post or reply. |
@@ -54,13 +58,10 @@ The agent checks your tools and connections, sends the 55 test emails, and point
    `refresh_evals.py` writes those IDs into the eval sets in `SupportInbox/`, so git shows those files as changed.   
    *The emails are described in [fixtures/README.md](fixtures/README.md).*
 4. **Build.** Start a new agent session in `start-here/` and paste [`prompts/1-1-build.md`](prompts/1-1-build.md). The agent builds the workflow as a UiPath solution in that folder and tests it on the emails in your inbox.
-5. **Evaluate.** In the same session, paste [`prompts/1-2-build-evals.md`](prompts/1-2-build-evals.md). The agent builds two eval sets, **triage** and **refunds**, then stops and asks you to run them. Open the solution in VS Code and run the sets from its evaluation panel, one set at a time: start a set only once the one before it has finished. Sets started together share the solution's debug package and make each other fail. Don't run them with `uip maestro flow eval run start` either:  
-it uploads its own copy of the solution over the one in Studio Web, which removes the connection bindings, and its runs fail with "Project not found".
-
-   When the runs have finished, tell the agent, and it reports the scores.   
+5. **Evaluate.** In the same session, paste [`prompts/1-2-build-evals.md`](prompts/1-2-build-evals.md). The agent builds two eval sets, **triage** and **refunds**, runs them, and reports the scores. To see what the workflow did on a test case, open the solution in VS Code and look at the run's trace in the evaluation panel.   
    NOTE - Expect the refunds eval set to fail at this point, because the workflow doesn't decide refunds yet. That's the baseline the next two steps improve on.
-6. **Fix - Read the attachments.** In the same session, paste [`prompts/2-1-fix.md`](prompts/2-1-fix.md). The agent has the classifier read PDF and image attachments and use what's in them for the category and the reply. Run the **triage** set again and compare: emails whose details are only in an attachment should now pass. The refunds set still fails.
-7. **Decide refunds.** In the same session, paste [`prompts/2-2-auto-approvals.md`](prompts/2-2-auto-approvals.md). The agent adds a refund check against the account and the policy in [`company-data/`](company-data/): refunds of $50 or less are approved automatically, larger ones wait for a person, and the rest are declined. Run both sets again, one at a time, and compare.
+6. **Fix - Read the attachments.** In the same session, paste [`prompts/2-1-fix.md`](prompts/2-1-fix.md). The agent has the classifier read PDF and image attachments and use what's in them for the category and the reply. Ask the agent to run the **triage** set again and compare: emails whose details are only in an attachment should now pass. The refunds set still fails.
+7. **Decide refunds.** In the same session, paste [`prompts/2-2-auto-approvals.md`](prompts/2-2-auto-approvals.md). The agent adds a refund check against the account and the policy in [`company-data/`](company-data/): refunds of $50 or less are approved automatically, larger ones wait for a person, and the rest are declined. Ask the agent to run both sets again and compare.
 
    The eval sets skip the approval step. When a live email asks for a refund over $50, the workflow files the ticket, sends the "under review" reply, and leaves an unassigned task in Action Center. Open Action Center in Automation Cloud, assign the task to yourself, and approve or reject it. Approving it issues the refund and adds the refund ID to the ticket as a comment.
 
@@ -108,10 +109,10 @@ A reset doesn't break the eval sets, because archived emails can still be fetche
 
 | Component      | Version                                                               |
 | -------------- | --------------------------------------------------------------------- |
-| `uip` CLI      | 1.206.0                                                               |
+| `uip` CLI      | 1.208.0                                                               |
 | IDE            | Visual Studio Code                                                    |
 | Coding Agent   | Claude Code, using Opus 5.5                                           |
-| UiPath Maestro | November 23, 2026; tested on both a paid tenant and on a free account |
+| UiPath Maestro | November 23, 2026, on a paid tenant and a free account; retested December 21, 2026, on a paid tenant |
 
 ---
 

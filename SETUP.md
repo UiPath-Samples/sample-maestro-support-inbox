@@ -14,7 +14,7 @@ tested.
 | [Git](https://git-scm.com/downloads) | Any recent | Cloning the repo. On Windows it also installs Git Bash, which you'll use to run `uip` (see [Windows](#windows)). |
 | [Node.js](https://nodejs.org/) | LTS | The `uip` CLI is an npm package. |
 | [Python](https://www.python.org/downloads/) | 3.9 or later | The scripts in `fixtures/tools/` that load test emails into your inbox and clear it afterwards. They need nothing beyond the standard library. |
-| [VS Code](https://code.visualstudio.com/) | Any recent | Opening the workflow in the flow editor and running evals from the evaluation panel. |
+| [VS Code](https://code.visualstudio.com/) | Any recent | Opening the workflow in the flow editor and looking at eval runs in the evaluation panel. |
 
 Check them:
 
@@ -53,7 +53,7 @@ npm install -g @uipath/cli
 uip --version
 ```
 
-This sample was tested with `uip` 1.206.0.
+This sample was tested with `uip` 1.208.0.
 
 Sign in to your UiPath Automation Cloud account. A browser opens; pick the organization and
 tenant you'll build in.
