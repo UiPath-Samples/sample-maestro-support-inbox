@@ -61,8 +61,6 @@ today, because the next change to either one is silently shared.
 **After a prompt recompiles a step.** A prompt that edits the flow through the SDK rebuilds it
 from source, which loses changes made afterwards in an editor. Check and redo:
 
-- the steps that `AGENTS.md` says to add with the CLI, after the last compile: the Gmail trigger
-  (folder INBOX) and the attachment download step, with its retry settings;
 - the trigger's plus-address tag;
 - the canvas layout, groups, colors and notes.
 
@@ -96,8 +94,9 @@ python fixtures/tools/refresh_evals.py SupportInbox --yes            # to use th
 
 Both commands change only the local files, never the solution in Studio Web.
 
-**Run them one set at a time**, from VS Code's evaluation panel. Sets started together share the
-solution's debug package and fail each other.
+**Run them with `uip maestro flow eval runs start --wait`.** Two sets started together from the
+CLI both completed on `uip` 1.208.0. From VS Code's evaluation panel, run one set at a time: on
+1.206.0, sets started together there shared the solution's debug package and failed each other.
 
 ## Test data and scripts
 
