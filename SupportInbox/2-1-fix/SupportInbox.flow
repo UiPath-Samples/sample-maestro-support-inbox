@@ -6717,6 +6717,7 @@
       "type": "string",
       "resource": "connection",
       "resourceKey": "3a1fd879-252e-4f03-a20d-1a5a5ee539ef",
+      "default": "3a1fd879-252e-4f03-a20d-1a5a5ee539ef",
       "propertyAttribute": "ConnectionId"
     },
     {
@@ -6725,6 +6726,7 @@
       "type": "string",
       "resource": "connection",
       "resourceKey": "3a1fd879-252e-4f03-a20d-1a5a5ee539ef",
+      "default": "e52f05df-eac6-4f5e-b25d-ebd56830d665",
       "propertyAttribute": "FolderKey"
     },
     {
