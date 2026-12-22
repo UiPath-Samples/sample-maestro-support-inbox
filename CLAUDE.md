@@ -77,6 +77,9 @@ fine, but the runs fail or every step reads an empty output.
   `uip maestro flow eval runs start --set <name> --path <project folder> --wait`. Read the
   results with `uip maestro flow eval runs results <run ID> --set <name> --path <project folder>
   --verbose`; `eval runs list --set <name> --path <project folder>` gives the run IDs.
+- The solution must be in Studio Web before `eval runs start`, or the run refuses with "was
+  not found in Studio Web". A `flow debug` run puts it there. If the flow was never debugged,
+  ask the user before running `uip solution upload`.
 - Wrap every connector simulation's mock value in `response`, for example
   `--mock-value '{"response": {"key": "SUP-EVAL"}}'`. A connector step reads its output from
   the response, so an unwrapped mock leaves the step's output empty and the next step that
@@ -92,5 +95,6 @@ fine, but the runs fail or every step reads an empty output.
 - Keep any helper scripts you write outside the repo, in a temporary folder. Scripts left in
   the repo show up as untracked files in the user's clone.
 - Run results give each test case's scores and the judges' reasons, but not the workflow's
-  actual outputs. For a test case that failed on category, the actual category is in the
-  run's trace, which the user can open from the evaluation panel in VS Code.
+  actual outputs. Read those from the run's instances: `uip maestro flow instances list`
+  gives each instance's ID and folder key, and `uip maestro flow instances variables <ID>
+  --folder-key <key>` its outputs. `instances global-variables` returns 404 for eval runs.
